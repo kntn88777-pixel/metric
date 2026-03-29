@@ -1,0 +1,361 @@
+D:\luanvsn\.venv\Scripts\python.exe D:\luanvsn\.venv\1\nsl-kdd\model_train.py 
+2026-01-29 19:43:20.972877: I tensorflow/core/util/port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+2026-01-29 19:43:29.247556: I tensorflow/core/util/port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+Train: (123146, 25) Test: (29582, 25)
+
+========== TRAIN ML MODELS ==========
+
+Training DecisionTree...
+
+Training RandomForest...
+
+Training KNN...
+
+Training LogisticRegression...
+
+Training XGBoost...
+
+========== TRAIN DL MODELS ==========
+
+Training DNN...
+2026-01-29 19:43:51.275571: I tensorflow/core/platform/cpu_feature_guard.cc:210] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: SSE3 SSE4.1 SSE4.2 AVX AVX2 AVX512F AVX512_VNNI FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+WARNING:absl:You are saving your model as an HDF5 file via `model.save()` or `keras.saving.save_model(model)`. This file format is considered legacy. We recommend using instead the native Keras format, e.g. `model.save('my_model.keras')` or `keras.saving.save_model(model, 'my_model.keras')`. 
+925/925 ━━━━━━━━━━━━━━━━━━━━ 1s 546us/step
+Training CNN...
+WARNING:absl:You are saving your model as an HDF5 file via `model.save()` or `keras.saving.save_model(model)`. This file format is considered legacy. We recommend using instead the native Keras format, e.g. `model.save('my_model.keras')` or `keras.saving.save_model(model, 'my_model.keras')`. 
+925/925 ━━━━━━━━━━━━━━━━━━━━ 1s 725us/step
+Training LSTM...
+WARNING:absl:You are saving your model as an HDF5 file via `model.save()` or `keras.saving.save_model(model)`. This file format is considered legacy. We recommend using instead the native Keras format, e.g. `model.save('my_model.keras')` or `keras.saving.save_model(model, 'my_model.keras')`. 
+925/925 ━━━━━━━━━━━━━━━━━━━━ 2s 2ms/step
+Training GRU...
+WARNING:absl:You are saving your model as an HDF5 file via `model.save()` or `keras.saving.save_model(model)`. This file format is considered legacy. We recommend using instead the native Keras format, e.g. `model.save('my_model.keras')` or `keras.saving.save_model(model, 'my_model.keras')`. 
+925/925 ━━━━━━━━━━━━━━━━━━━━ 2s 2ms/step
+
+========== FINAL RESULTS ==========
+
+DecisionTree
+  Accuracy: 0.9855
+  Precision: 0.9848
+  Recall: 0.9849
+  F1: 0.9848
+  AUC: 0.9888
+
+RandomForest
+  Accuracy: 0.9884
+  Precision: 0.9879
+  Recall: 0.9878
+  F1: 0.9879
+  AUC: 0.9990
+
+KNN
+  Accuracy: 0.9852
+  Precision: 0.9842
+  Recall: 0.9851
+  F1: 0.9846
+  AUC: 0.9944
+
+LogisticRegression
+  Accuracy: 0.9362
+  Precision: 0.9356
+  Recall: 0.9311
+  F1: 0.9333
+  AUC: 0.9866
+
+XGBoost
+  Accuracy: 0.9839
+  Precision: 0.9858
+  Recall: 0.9805
+  F1: 0.9831
+  AUC: 0.9991
+
+DNN
+  Accuracy: 0.9801
+  Precision: 0.9802
+  Recall: 0.9782
+  F1: 0.9792
+  AUC: 0.9985
+
+CNN
+  Accuracy: 0.9729
+  Precision: 0.9688
+  Recall: 0.9748
+  F1: 0.9718
+  AUC: 0.9975
+
+LSTM
+  Accuracy: 0.9647
+  Precision: 0.9754
+  Recall: 0.9504
+  F1: 0.9627
+  AUC: 0.9935
+
+GRU
+  Accuracy: 0.9672
+  Precision: 0.9641
+  Recall: 0.9678
+  F1: 0.9659
+  AUC: 0.9959
+
+✅ ALL MODELS TRAINED & SAVED
+
+Process finished with exit code 0
+
+
+
+
+
+
+
+
+
+
+
+
+
+[OK] Loaded X_test: (29582, 25)
+[OK] Loaded y_test: (29582,)
+[OK] Loaded selected_features: 25
+[OK] Reshaped for DL models: (29582, 25, 1)
+
+==============================
+ XAI FOR MODEL: CNN
+==============================
+2026-01-29 21:06:42.630605: I tensorflow/core/util/port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+2026-01-29 21:06:45.149354: I tensorflow/core/util/port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+2026-01-29 21:06:45.838224: I tensorflow/core/platform/cpu_feature_guard.cc:210] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: SSE3 SSE4.1 SSE4.2 AVX AVX2 AVX512F AVX512_VNNI FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+[INFO] Using KernelExplainer for Deep Learning model
+WARNING:absl:Compiled the loaded model, but the compiled metrics have yet to be built. `model.compile_metrics` will be empty until you train or evaluate the model.
+100%|██████████| 100/100 [00:32<00:00,  3.12it/s]
+[DEBUG] Type of shap_output: <class 'list'>
+[DEBUG] List length: 2
+[DEBUG] Shape class 0: (100, 25)
+[DEBUG] Shape class 1: (100, 25)
+[DEBUG] Final shap_values shape: (100, 25)
+[DEBUG] Sample values (first row): [ 0.07718889  0.         -0.08735966  0.          0.02368992]
+[DEBUG] shap_values final shape before plotting: (100, 25)
+[INFO] Skip LIME for Deep Learning model
+An input array is constant; the correlation coefficient is not defined.
+Metrics: {'faithfulness': 0.40490234978362444, 'complexity': 18.35, 'monotonicity': None}
+
+==============================
+ XAI FOR MODEL: DNN
+==============================
+[INFO] Using KernelExplainer for Deep Learning model
+WARNING:absl:Compiled the loaded model, but the compiled metrics have yet to be built. `model.compile_metrics` will be empty until you train or evaluate the model.
+100%|██████████| 100/100 [00:26<00:00,  3.76it/s]
+[DEBUG] Type of shap_output: <class 'list'>
+[DEBUG] List length: 2
+[DEBUG] Shape class 0: (100, 25)
+[DEBUG] Shape class 1: (100, 25)
+[DEBUG] Final shap_values shape: (100, 25)
+[DEBUG] Sample values (first row): [0. 0. 0. 0. 0.]
+[DEBUG] shap_values final shape before plotting: (100, 25)
+[INFO] Skip LIME for Deep Learning model
+Metrics: {'faithfulness': 0.28541861695481285, 'complexity': 17.36, 'monotonicity': None}
+
+==============================
+ XAI FOR MODEL: GRU
+==============================
+WARNING:absl:Compiled the loaded model, but the compiled metrics have yet to be built. `model.compile_metrics` will be empty until you train or evaluate the model.
+[INFO] Using KernelExplainer for Deep Learning model
+100%|██████████| 100/100 [00:48<00:00,  2.04it/s]
+[DEBUG] Type of shap_output: <class 'list'>
+[DEBUG] List length: 2
+[DEBUG] Shape class 0: (100, 25)
+[DEBUG] Shape class 1: (100, 25)
+[DEBUG] Final shap_values shape: (100, 25)
+[DEBUG] Sample values (first row): [0.05917826 0.07335733 0.         0.03926163 0.11165941]
+[DEBUG] shap_values final shape before plotting: (100, 25)
+[INFO] Skip LIME for Deep Learning model
+Metrics: {'faithfulness': 0.4217480679049542, 'complexity': 18.13, 'monotonicity': None}
+
+==============================
+ XAI FOR MODEL: LSTM
+==============================
+[INFO] Using KernelExplainer for Deep Learning model
+WARNING:absl:Compiled the loaded model, but the compiled metrics have yet to be built. `model.compile_metrics` will be empty until you train or evaluate the model.
+100%|██████████| 100/100 [00:47<00:00,  2.09it/s]
+[DEBUG] Type of shap_output: <class 'list'>
+[DEBUG] List length: 2
+[DEBUG] Shape class 0: (100, 25)
+[DEBUG] Shape class 1: (100, 25)
+[DEBUG] Final shap_values shape: (100, 25)
+[DEBUG] Sample values (first row): [ 0.12225809 -0.08420615  0.          0.          0.        ]
+[DEBUG] shap_values final shape before plotting: (100, 25)
+[INFO] Skip LIME for Deep Learning model
+Metrics: {'faithfulness': 0.5256569798207351, 'complexity': 15.71, 'monotonicity': None}
+
+==============================
+ XAI FOR MODEL: DecisionTree
+==============================
+[DEBUG] shap_values final shape before plotting: (100, 25)
+An input array is constant; the correlation coefficient is not defined.
+An input array is constant; the correlation coefficient is not defined.
+An input array is constant; the correlation coefficient is not defined.
+An input array is constant; the correlation coefficient is not defined.
+An input array is constant; the correlation coefficient is not defined.
+An input array is constant; the correlation coefficient is not defined.
+An input array is constant; the correlation coefficient is not defined.
+An input array is constant; the correlation coefficient is not defined.
+An input array is constant; the correlation coefficient is not defined.
+An input array is constant; the correlation coefficient is not defined.
+An input array is constant; the correlation coefficient is not defined.
+[INFO] LIME computed for classical ML model
+Metrics: {'faithfulness': 0.5705924360797222, 'complexity': 24.86, 'monotonicity': 0.7582146566071596}
+
+==============================
+ XAI FOR MODEL: RandomForest
+==============================
+[DEBUG] shap_values final shape before plotting: (100, 25)
+[INFO] LIME computed for classical ML model
+Metrics: {'faithfulness': 0.7075663956976467, 'complexity': 25.0, 'monotonicity': 0.35990382315616126}
+
+==============================
+ XAI FOR MODEL: KNN
+==============================
+100%|██████████| 100/100 [29:14<00:00, 17.54s/it]
+
+
+
+
+
+
+
+D:\luanvsn\.venv\Scripts\python.exe D:\luanvsn\.venv\1\nsl-kdd\xai_explainers.py 
+[OK] Loaded X_test: (29582, 25)
+[OK] Loaded y_test: (29582,)
+[OK] Loaded selected_features: 25
+[OK] Reshaped for DL models: (29582, 25, 1)
+
+==============================
+ XAI FOR MODEL: CNN
+==============================
+2026-01-29 21:45:25.091521: I tensorflow/core/util/port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+2026-01-29 21:45:27.582068: I tensorflow/core/util/port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+2026-01-29 21:45:28.148792: I tensorflow/core/platform/cpu_feature_guard.cc:210] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: SSE3 SSE4.1 SSE4.2 AVX AVX2 AVX512F AVX512_VNNI FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+WARNING:absl:Compiled the loaded model, but the compiled metrics have yet to be built. `model.compile_metrics` will be empty until you train or evaluate the model.
+[INFO] Using KernelExplainer for Deep Learning model
+100%|██████████| 100/100 [00:29<00:00,  3.44it/s]
+[DEBUG] DL - Type shap_output: <class 'list'>
+[DEBUG] DL - List length: 2
+[DEBUG] DL - Shape class 0: (100, 25)
+[DEBUG] DL - Shape class 1: (100, 25)
+[DEBUG] DL - Final shap_values shape: (100, 25)
+[DEBUG] Final shap_values shape before plotting: (100, 25)
+[INFO] Skip LIME for Deep Learning model
+Metrics: {'faithfulness': 0.37991364564465635, 'complexity': 18.72, 'monotonicity': None}
+
+==============================
+ XAI FOR MODEL: DNN
+==============================
+An input array is constant; the correlation coefficient is not defined.
+WARNING:absl:Compiled the loaded model, but the compiled metrics have yet to be built. `model.compile_metrics` will be empty until you train or evaluate the model.
+[INFO] Using KernelExplainer for Deep Learning model
+100%|██████████| 100/100 [00:50<00:00,  1.98it/s]
+[DEBUG] DL - Type shap_output: <class 'list'>
+[DEBUG] DL - List length: 2
+[DEBUG] DL - Shape class 0: (100, 25)
+[DEBUG] DL - Shape class 1: (100, 25)
+[DEBUG] DL - Final shap_values shape: (100, 25)
+[DEBUG] Final shap_values shape before plotting: (100, 25)
+[INFO] Skip LIME for Deep Learning model
+Metrics: {'faithfulness': 0.3440260447981433, 'complexity': 18.27, 'monotonicity': None}
+
+==============================
+ XAI FOR MODEL: GRU
+==============================
+[INFO] Using KernelExplainer for Deep Learning model
+WARNING:absl:Compiled the loaded model, but the compiled metrics have yet to be built. `model.compile_metrics` will be empty until you train or evaluate the model.
+100%|██████████| 100/100 [01:20<00:00,  1.24it/s]
+[DEBUG] DL - Type shap_output: <class 'list'>
+[DEBUG] DL - List length: 2
+[DEBUG] DL - Shape class 0: (100, 25)
+[DEBUG] DL - Shape class 1: (100, 25)
+[DEBUG] DL - Final shap_values shape: (100, 25)
+[DEBUG] Final shap_values shape before plotting: (100, 25)
+[INFO] Skip LIME for Deep Learning model
+Metrics: {'faithfulness': 0.4169700367848091, 'complexity': 18.35, 'monotonicity': None}
+
+==============================
+ XAI FOR MODEL: LSTM
+==============================
+WARNING:absl:Compiled the loaded model, but the compiled metrics have yet to be built. `model.compile_metrics` will be empty until you train or evaluate the model.
+[INFO] Using KernelExplainer for Deep Learning model
+100%|██████████| 100/100 [00:47<00:00,  2.10it/s]
+[DEBUG] DL - Type shap_output: <class 'list'>
+[DEBUG] DL - List length: 2
+[DEBUG] DL - Shape class 0: (100, 25)
+[DEBUG] DL - Shape class 1: (100, 25)
+[DEBUG] DL - Final shap_values shape: (100, 25)
+[DEBUG] Final shap_values shape before plotting: (100, 25)
+[INFO] Skip LIME for Deep Learning model
+Metrics: {'faithfulness': 0.5202430647876375, 'complexity': 15.72, 'monotonicity': None}
+
+==============================
+ XAI FOR MODEL: DecisionTree
+==============================
+[DEBUG] Final shap_values shape before plotting: (100, 25)
+[INFO] LIME computed for classical ML model
+An input array is constant; the correlation coefficient is not defined.
+An input array is constant; the correlation coefficient is not defined.
+An input array is constant; the correlation coefficient is not defined.
+An input array is constant; the correlation coefficient is not defined.
+An input array is constant; the correlation coefficient is not defined.
+An input array is constant; the correlation coefficient is not defined.
+An input array is constant; the correlation coefficient is not defined.
+An input array is constant; the correlation coefficient is not defined.
+An input array is constant; the correlation coefficient is not defined.
+An input array is constant; the correlation coefficient is not defined.
+An input array is constant; the correlation coefficient is not defined.
+Metrics: {'faithfulness': 0.5705924360797222, 'complexity': 24.86, 'monotonicity': 0.7582146566071596}
+
+==============================
+ XAI FOR MODEL: RandomForest
+==============================
+[DEBUG] Final shap_values shape before plotting: (100, 25)
+[INFO] LIME computed for classical ML model
+Metrics: {'faithfulness': 0.7075663956976467, 'complexity': 25.0, 'monotonicity': 0.35990382315616126}
+
+==============================
+ XAI FOR MODEL: KNN
+==============================
+100%|██████████| 100/100 [28:34<00:00, 17.15s/it]
+[DEBUG] Classical ML - Type shap_output: <class 'list'>
+[DEBUG] Classical ML - List length: 2
+[DEBUG] Classical ML - Final shape: (100, 25)
+[DEBUG] Final shap_values shape before plotting: (100, 25)
+[INFO] LIME computed for classical ML model
+An input array is constant; the correlation coefficient is not defined.
+An input array is constant; the correlation coefficient is not defined.
+An input array is constant; the correlation coefficient is not defined.
+An input array is constant; the correlation coefficient is not defined.
+An input array is constant; the correlation coefficient is not defined.
+An input array is constant; the correlation coefficient is not defined.
+An input array is constant; the correlation coefficient is not defined.
+An input array is constant; the correlation coefficient is not defined.
+An input array is constant; the correlation coefficient is not defined.
+An input array is constant; the correlation coefficient is not defined.
+Metrics: {'faithfulness': 0.5654141011955816, 'complexity': 22.72, 'monotonicity': 0.7631038062273627}
+
+==============================
+ XAI FOR MODEL: LogisticRegression
+==============================
+100%|██████████| 100/100 [00:25<00:00,  3.97it/s]
+[DEBUG] Classical ML - Type shap_output: <class 'list'>
+[DEBUG] Classical ML - List length: 2
+[DEBUG] Classical ML - Final shape: (100, 25)
+[DEBUG] Final shap_values shape before plotting: (100, 25)
+[INFO] LIME computed for classical ML model
+Metrics: {'faithfulness': 0.6315537569839313, 'complexity': 24.27, 'monotonicity': 0.7572691981359734}
+
+==============================
+ XAI FOR MODEL: XGBoost
+==============================
+[DEBUG] Final shap_values shape before plotting: (100, 25)
+[INFO] LIME computed for classical ML model
+Metrics: {'faithfulness': 0.4429340911075757, 'complexity': 25.0, 'monotonicity': 0.6164015156932874}
+
+✅ ALL XAI DONE – check folder `xai_outputs/`
